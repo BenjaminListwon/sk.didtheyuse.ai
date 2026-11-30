@@ -1,0 +1,48 @@
+{
+	"name": "sk.didtheyuse.ai",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"db:push": "drizzle-kit push",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "drizzle-kit migrate",
+		"db:studio": "drizzle-kit studio",
+		"db:generate-down": "drizzle-down generate",
+		"db:status": "drizzle-down status",
+		"db:rollback": "drizzle-down rollback",
+		"db:repair": "drizzle-down repair"
+	},
+	"devDependencies": {
+		"@inlang/paraglide-js": "^3.2.2",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/vite-devtools-svelte": "^0.11.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@types/node": "^24",
+		"@types/pg": "^8.23.1",
+		"@vitejs/devtools": "^0.8.3",
+		"@vitejs/devtools-rolldown": "^0.8.3",
+		"@vitejs/devtools-vite": "^0.8.3",
+		"@vitejs/devtools-vitest": "^0.8.3",
+		"drizzle-down": "^0.1.1",
+		"drizzle-kit": "^0.31.11",
+		"drizzle-orm": "^0.45.4",
+		"pg": "^8.23.1",
+		"postgres": "^4.1.1",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"typescript": "^6.0.3",
+		"vite": "^8.3.8"
+	}
+}
