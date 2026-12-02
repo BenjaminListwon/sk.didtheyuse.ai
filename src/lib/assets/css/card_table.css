@@ -21,7 +21,7 @@ table.magic {
 
 table.games {
 
-    td.game_key {     
+    td.game-key {     
         background-size: cover;
         border-radius: 4px;
         height: 40px;
@@ -29,11 +29,11 @@ table.games {
         width: 107px;
     }
 
-    /* td.game_key {
+    /* td.game-key {
         background-image: url();  
     }
 
-    tr:nth-child(2) td.game_key {
+    tr:nth-child(2) td.game-key {
         background-image: attr(data-key-url url); 
     } */
 
@@ -134,7 +134,7 @@ table.games {
 
 
     table.games {
-        td.game_key {     
+        td.game-key {     
             background-size: cover;
             border-radius: 0px;
             border-top-left-radius: 4px;

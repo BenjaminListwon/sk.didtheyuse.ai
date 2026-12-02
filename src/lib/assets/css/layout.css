@@ -74,6 +74,17 @@ div.navigation-wrapper > nav {
 div.content-wrapper > main {
     padding: 1rem;
     padding-bottom: 3rem;
+
+    header {
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+
+        p {
+            font-size: 0.8rem;
+            line-height: 1rem;
+        }
+    }
 }
 
 

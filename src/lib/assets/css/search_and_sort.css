@@ -1,0 +1,61 @@
+form {
+
+    label {
+        display: block;
+        font-size: 0.8rem;
+        line-height: 1rem;
+        padding-bottom: 4px;
+    }
+
+    input, button, select {
+        background: #fff;
+        border: 1px solid #999;
+        border-radius: 4px;   
+        padding: 0.25rem 0.5rem;
+
+        &:focus {
+            outline: 2px solid deepskyblue;
+        }
+    }
+
+    .toggle-container {
+        display: flex;
+        gap: 0;
+
+        button {
+            background: #ddd;
+            color: #444;
+        }
+
+        .toggle-left {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            border-right-color: #bbb;
+        }
+
+        .toggle-right {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            border-left: 0px;
+        }
+
+        .toggle-selected {
+            background: #fff;
+            color: #222;
+            /* box-shadow: inset 2px 2px 0px #ddd, inset -2px -2px 0px #ddd; */
+        }
+    }
+
+
+
+}
+
+form.search-and-sort {
+    display: flex;
+    gap: 0.5rem;
+    /* justify-content: end; */
+    
+    input, button, select {
+        font-size: 0.8rem;
+    }
+}
