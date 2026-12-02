@@ -38,7 +38,7 @@ export const actions = {
 
             const [newGameDisclosure] = await db
 				.insert(game_disclosure)
-				.values({ newGameId, date_checked, url, url_type, disclosed, disclosure_text, notes })
+				.values({ game_id: newGameId, date_checked, url, url_type, disclosed, disclosure_text, notes })
 				.returning();
 
 			return { success: true, game: newGame, gameDisclosure: newGameDisclosure };

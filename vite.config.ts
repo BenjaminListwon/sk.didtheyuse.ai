@@ -1,12 +1,10 @@
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
-import { svelteDevtools } from '@sveltejs/vite-devtools-svelte';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
 	plugins: [
-		svelteDevtools(),
 		sveltekit({
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
@@ -21,6 +19,5 @@ export default defineConfig({
 			outdir: './src/lib/paraglide',
 			emitTsDeclarations: true
 		})
-	],
-	devtools: { apply: 'serve', clientAuth: true }
+	]
 });
