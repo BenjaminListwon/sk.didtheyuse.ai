@@ -56,20 +56,11 @@
 
 </script>
 
-<svelte:head>
-<!-- <script src="/js/searchable.min.js"></script>
-<script src="/js/sortable.min.js"></script>
-<link href="/css/searchable.css" rel="stylesheet" />
-<link href="/css/sortable.css" rel="stylesheet" /> -->
-</svelte:head>
-
 <header>
 	<h1>Video Games</h1>
 	<p>Focused on games available from Steam, itch, and other independent platforms. <a href="#">More info</a></p>
 </header>
-<!-- 
-<input bind:value={sortBy} />
-<input bind:value={sortOrder} /> -->
+
 
 <form action="" class="search-and-sort">
 
@@ -93,54 +84,39 @@
 
 </form>
 
+<div class="card-wrapper">
+{#each derivedData as game (game.game.id)}
+	<div class="card card-video-game">
 
-<table class="magic games searchable sortable asc sticky">
-    <!-- <thead>
-        <tr>
-            <th class="no-sort">&nbsp;</th>
-            <th>Title</th>
-            <th>AI Disclosed?</th>
-			<th aria-sort="descending">Date Checked</th>
-        </tr>
-    </thead> -->
-    <tbody>
 
-		{#each derivedData as game (game.game.id)}
-        <tr>
-            <td class="game-key" 
-				style="background-image: url({game.game.key_image_url})"
-				data-value="">
-				&nbsp;
-			</td>
 
-            <td data-label="Title"
-				data-value="{game.game.title}">
-				{game.game.title}
-			</td>
+		<div class="card-image" 
+			style="background-image: url({game.game.key_image_url})"></div>
 
-			{#if game.game_disclosure?.disclosed}
-	            <td data-label="AI Disclosed?" 
-					data-value="true">
-					<span>Yes</span>
-				</td>
-			{:else}
-				<td data-label="AI Disclosed?" 
-					data-value="false">
-					<span>No</span>
-				</td>
-			{/if}
 
-			<td data-label="Date Checked" 
-				data-value={new Date(game.game_disclosure?.date_checked!).getTime()}>
+
+		<div class="card-content">
+			<h2>{game.game.title}</h2>
+			<p>Last Checked: 
 				<time datetime={game.game_disclosure?.date_checked!.toISOString()}>
 					{formatDate(game.game_disclosure?.date_checked!)}
 				</time>
-			</td>
-        </tr>
-		{/each}
+			</p>
+		</div>
 
-    </tbody>
-</table>
+		<div class="card-ai-stats">
+			{#if game.game_disclosure?.disclosed == true}
+			<p class="card-ai-disclosed">🚨 AI Disclosed</p>
+			{:else if game.game_disclosure?.disclosed == undefined}
+			<p class="card-ai-reported">⚠️ AI Reported</p>
+			{:else}
+			<p class="card-no-disclosures">🆗 No Known Disclosures</p>
+			{/if}
+		</div>
+
+	</div>
+{/each}
+</div>
 
 
 

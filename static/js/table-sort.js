@@ -1,4 +1,4 @@
-const table = document.getElementById('sortable-table');
+const table = document.getElementsByClassName('sortable')[0];
 const tbody = table.tBodies[0];
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
@@ -37,3 +37,4 @@ table.tHead.addEventListener('click', (event) => {
     // 3. Re-append rows in their new order
     tbody.append(...rows);
 });
+

@@ -1,11 +1,18 @@
+:root {
+    --base-font-color: #222;
+    --base-page-background: #eee;
+
+
+}
+
 * {
     margin: 0;
     padding: 0;
 }
 
 body {
-    background: #eee;
-    color: #222;
+    background: var(--base-page-background);
+    color: var(--base-font-color);
     font-family: 'IBM Plex Sans', sans-serif;
     font-size: 16px;
     font-weight: 400;
