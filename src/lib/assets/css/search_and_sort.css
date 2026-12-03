@@ -51,11 +51,20 @@ form {
 }
 
 form.search-and-sort {
+    justify-content: center;
     display: flex;
     gap: 0.5rem;
+    margin-bottom: 1rem;
     /* justify-content: end; */
     
     input, button, select {
         font-size: 0.8rem;
+    }
+}
+
+
+@media (min-width: 700px) {
+    form.search-and-sort {
+        justify-content: start;
     }
 }

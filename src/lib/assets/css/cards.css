@@ -9,10 +9,13 @@
 
 .card {
     background: #fff;
-    border: 1px solid #ccc;
+    border: 1px solid #aaa;
     border-radius: 4px;
-    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2);
     color: #444;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
     overflow: hidden;
     width: 300px;
 
@@ -25,6 +28,7 @@
     }
 
     .card-content {
+        flex-grow: 1;
         padding: 0.5rem;
 
         h2 {
@@ -39,13 +43,6 @@
     }
 
     .card-ai-stats {
-        display: flex;
-        flex-direction: column;
-        flex-grow: 1;
-        gap: 4px;
-
-        
-
         p {
             font-weight: 600;
             padding: 0.5rem;
@@ -63,20 +60,21 @@
         }
 
         p.card-no-disclosures {
-            background: rgb(210, 210, 210);
-            color: #444;
+            background: rgb(232, 227, 255);
+            color: #444444;
         }
     }
 }
 
 
-@media (min-width: 600px) {
+@media (min-width: 700px) {
     .card-wrapper {
         background: #fff;
+        border-top: 1px solid #ccc;
         flex-direction: column;
         flex-wrap: nowrap;
-        justify-content: unset;
         gap: 4px;
+        justify-content: unset;
     }
 
     .card {
@@ -86,10 +84,13 @@
         border-radius: 0px;
         box-shadow: unset;
         display: flex;
+        flex-direction: row;
         overflow: hidden;
-        width: 100%;
+        padding: 0 0.5rem;
+        width: auto;
 
         .card-image {
+            flex-shrink: 0;
             height: 40px;
             width: 107px;
         }
@@ -100,9 +101,8 @@
 
         .card-ai-stats {
             flex-grow: 0;
+            flex-shrink: 0;
             width: 240px;
         }
     }
-
-
 }

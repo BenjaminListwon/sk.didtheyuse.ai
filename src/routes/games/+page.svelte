@@ -52,7 +52,16 @@
 	});
 
 
-
+	const handleSort = (el: HTMLElement) => {
+		let siblings = el.parentElement?.children;
+		console.log(siblings);
+		if (siblings) {
+			for (let i=0; i<siblings.length; i++) {
+				siblings[i].classList.remove('toggle-selected');
+			};
+		}
+		el.classList.add('toggle-selected');
+	}
 
 </script>
 
@@ -76,9 +85,9 @@
 		<label for="sort_order">{m.label__sort_order()}</label>
 		<div class="toggle-container">
 			<button class="toggle-left toggle-selected" 
-				onclick={ () => { sortOrder='ascending'; } }>Ascending</button>
+				onclick={ () => { sortOrder='ascending'; handleSort(this); } }>Ascending</button>
 			<button class="toggle-right"
-				onclick={ () => { sortOrder='descending';} }>Descending</button>
+				onclick={ () => { sortOrder='descending'; handleSort(this); } }>Descending</button>
 		</div>
 	</div>
 
@@ -88,12 +97,8 @@
 {#each derivedData as game (game.game.id)}
 	<div class="card card-video-game">
 
-
-
 		<div class="card-image" 
 			style="background-image: url({game.game.key_image_url})"></div>
-
-
 
 		<div class="card-content">
 			<h2>{game.game.title}</h2>
