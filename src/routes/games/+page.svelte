@@ -25,8 +25,6 @@
 
 	let derivedData = $derived.by(() => {
 
-		// Always clone/filter into a new array so we never mutate `data.items` directly
-
 		// const filtered = data.items.filter((item) => {
 		// 	const matchesSearch = item.name
 		// 		.toLowerCase()
@@ -38,7 +36,6 @@
 		// });
 
 		const filtered = structuredClone(data.games);
-
 
 		return filtered.toSorted((a, b) => {
 			let comparison = 0;
@@ -66,28 +63,28 @@
 </script>
 
 <header>
-	<h1>Video Games</h1>
-	<p>Focused on games available from Steam, itch, and other independent platforms. <a href="#">More info</a></p>
+	<h1>{m.least_sunny_manatee_bask()}</h1>
+	<p>{m.loved_active_eel_peel()} <a href="#">More info</a></p>
 </header>
 
 
 <form action="" class="search-and-sort">
 
 	<div>
-		<label for="sort_by">{m.label__sort_by()}</label>
+		<label for="sort_by">{m.smug_tense_haddock_pause()}</label>
 		<select id="sort_by" name="sort_by" bind:value={sortBy}>
-			<option value="date_checked">Date Checked</option>
-			<option value="title">Title</option>
+			<option value="date_checked">{m.equal_hour_hare_expand()}</option>
+			<option value="title">{m.late_bright_bulldog_intend()}</option>
 		</select>
 	</div>
 
 	<div>
-		<label for="sort_order">{m.label__sort_order()}</label>
+		<label for="sort_order">{m.least_nimble_jellyfish_pull()}</label>
 		<div class="toggle-container">
 			<button class="toggle-left toggle-selected" 
-				onclick={ () => { sortOrder='ascending'; handleSort(this); } }>Ascending</button>
+				onclick={ () => { sortOrder='ascending'; handleSort(this); } }>{m.teal_super_worm_harbor()}</button>
 			<button class="toggle-right"
-				onclick={ () => { sortOrder='descending'; handleSort(this); } }>Descending</button>
+				onclick={ () => { sortOrder='descending'; handleSort(this); } }>{m.mean_muddy_peacock_approve()}</button>
 		</div>
 	</div>
 
@@ -102,28 +99,27 @@
 
 		<div class="card-content">
 			<h2>{game.game.title}</h2>
-			<p>Last Checked: 
+			<p>{m.few_fresh_trout_roam()} 
 				<time datetime={game.game_disclosure?.date_checked!.toISOString()}>
 					{formatDate(game.game_disclosure?.date_checked!)}
 				</time>
 			</p>
 		</div>
 
-		<div class="card-ai-stats">
-			{#if game.game_disclosure?.disclosed == true}
-			<p class="card-ai-disclosed">🚨 AI Disclosed</p>
-			{:else if game.game_disclosure?.disclosed == undefined}
-			<p class="card-ai-reported">⚠️ AI Reported</p>
-			{:else}
-			<p class="card-no-disclosures">🆗 No Known Disclosures</p>
-			{/if}
+		{#if game.game_disclosure?.disclosed == true}
+		<div class="card-ai-stats card-ai-disclosed">
+			<p>{m.royal_such_bat_forgive()}</p>
 		</div>
+		{:else if game.game_disclosure?.disclosed == undefined}
+		<div class="card-ai-stats card-ai-reported">
+			<p>{m.dry_smart_puma_catch()}</p>
+		</div>
+		{:else}
+		<div class="card-ai-stats card-no-disclosures">
+			<p>{m.grand_just_elk_fulfill()}</p>
+		</div>
+		{/if}
 
 	</div>
 {/each}
 </div>
-
-
-
-
-<p><a href="/games/create">Create New Entry</a></p>

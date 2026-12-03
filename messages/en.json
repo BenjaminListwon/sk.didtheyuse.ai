@@ -1,6 +1,15 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"hello_world": "Hello, {name} from en!",
-	"label__sort_by": "Sort By",
-	"label__sort_order": "Sort Order"
+	"least_sunny_manatee_bask": "Video Games",
+	"smug_tense_haddock_pause": "Sort By",
+	"least_nimble_jellyfish_pull": "Sort Order",
+	"loved_active_eel_peel": "Focused on games available from Steam, itch, and other independent platforms.",
+	"equal_hour_hare_expand": "Date Checked",
+	"late_bright_bulldog_intend": "Title",
+	"teal_super_worm_harbor": "Ascending",
+	"mean_muddy_peacock_approve": "Descending",
+	"few_fresh_trout_roam": "Last Checked:",
+	"royal_such_bat_forgive": "AI Disclosed",
+	"dry_smart_puma_catch": "AI Reported",
+	"grand_just_elk_fulfill": "No Known Disclosures"
 }

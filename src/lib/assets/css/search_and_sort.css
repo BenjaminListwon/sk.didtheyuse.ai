@@ -42,7 +42,6 @@ form {
         .toggle-selected {
             background: #fff;
             color: #222;
-            /* box-shadow: inset 2px 2px 0px #ddd, inset -2px -2px 0px #ddd; */
         }
     }
 
