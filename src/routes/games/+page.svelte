@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
 	import { m } from '#lib/paraglide/messages.js';
+	import { goto } from '$app/navigation';
 
 	let { data }: { data: PageData } = $props();
 
@@ -58,6 +59,10 @@
 			};
 		}
 		el.classList.add('toggle-selected');
+	};
+
+	const handleCardTap = (id: string) => {
+		goto(`/games/${id}`);
 	}
 
 </script>
@@ -98,7 +103,7 @@
 			style="background-image: url({game.game.key_image_url})"></div>
 
 		<div class="card-content">
-			<h2>{game.game.title}</h2>
+			<h2><a class="card-link" href="/games/{game.game.id}" title={game.game.title}>{game.game.title}</a></h2>
 			<p>{m.few_fresh_trout_roam()} 
 				<time datetime={game.game_disclosure?.date_checked!.toISOString()}>
 					{formatDate(game.game_disclosure?.date_checked!)}

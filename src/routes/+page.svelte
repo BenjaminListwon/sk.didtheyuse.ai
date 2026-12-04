@@ -1,4 +1,10 @@
+<script lang="ts">
+	import type { PageData } from './$types';
+	import { m } from '#lib/paraglide/messages.js';
 
+	let { data }: { data: PageData } = $props();
+
+</script>
 
 <header class="hero">
     <h1>Tracking AI usage.<br>
@@ -14,11 +20,11 @@
         <div class="stats">
             <p class="stat">
                 <span class="stat-label">Checked</span>
-                <span class="stat-value">23</span>
+                <span class="stat-value">{data.allGameCount}</span>
             </p>
             <p class="stat">
-                <span class="stat-label">AI Used*</span>
-                <span class="stat-value">8</span>
+                <span class="stat-label">AI Disclosed</span>
+                <span class="stat-value">{data.aiGameCount}</span>
             </p>
         </div>
 
@@ -27,23 +33,13 @@
 
     <div class="current-stats-card">
         <header>
-            <h2>Tabletop Games</h2>
+            <h2>What's next?</h2>
         </header>
 
         <div class="coming-soon">
-            <p><strong>Coming Soon</strong></p>
-            <p>Working on verifying reliable sources of disclosures.</p>
-        </div>
-    </div>
-
-    <div class="current-stats-card">
-        <header>
-            <h2>What next?</h2>
-        </header>
-
-        <div class="coming-soon">
-            <p><strong>Help Decide</strong></p>
-            <p>After tabletops are up and running, I'll have a poll for what's next!</p>
+            <p>Tabletops? Books? Blogs?</p>
+            <p><strong>Help me decide!</strong></p>
+            <p>After <a href="/games">Video Games</a> is fully up and running, I'll post a poll for what's next!</p>
         </div>
     </div>
 </div>

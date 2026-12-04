@@ -1,6 +1,5 @@
 header.hero {
-    padding-bottom: 2rem;
-    padding-top: 3rem;
+    padding: 1.5rem 0;
 
     p {
         font-size: 1rem;
@@ -18,9 +17,11 @@ header.hero {
 
     .current-stats-card {
         align-items: center;
-        background: #fff;
-        border: 1px solid #aaa;
-        border-radius: 4px;
+        background: var(--card-background-color);
+        border: var(--card-border);
+        border-radius: var(--card-border-radius);
+        
+        color: var(--card-font-color);
         display: flex;
         flex-direction: column;
         justify-content: space-evenly;

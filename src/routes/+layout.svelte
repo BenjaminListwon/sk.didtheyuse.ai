@@ -2,10 +2,13 @@
 	import type { Path } from '$app/types';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { locales, localizeHref } from '#lib/paraglide/runtime.js';
+	import { locales, localizeHref, setLocale } from '#lib/paraglide/runtime.js';
+	
+	
 	import favicon from '#lib/assets/favicon.svg';
 	import '#lib/assets/css/app.css';
 	import type { LayoutProps } from './$types';
+    import { m } from '#lib/paraglide/messages.js';
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -32,15 +35,15 @@
 	</main>
 
 	<footer>
-		<p>This site was (hastily) made by <a href="https://ben.online" rel="nofollow" target="_blank">Ben</a> in 2026.</p>
-		<p style="">
-			{#each locales as locale (locale)}
-				<a
-					href={resolve(localizeHref(page.url.pathname, { locale }) as Path)}
-				>{locale}</a>&nbsp;
-			{/each}
-		</p>
+		<p>{m.sound_home_marlin_ask({ link: 'https://ben.online' })}</p>
+		<div>
+			<button onclick={() => setLocale('en')}>en</button>
+			<button onclick={() => setLocale('fr')}>fr</button>
+		</div>
 	</footer>
 </div>
+
+
+
 
 

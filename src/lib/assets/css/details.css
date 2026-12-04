@@ -1,0 +1,108 @@
+.return-link {
+    font-size: 0.8rem;
+    padding-bottom: 1rem;
+}
+
+.details-wrapper {
+
+    .details-header {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+
+        .details-header-image  {
+            display: flex;
+            justify-content: center;
+            flex-grow: 1;
+
+            img {
+                min-width: 300px;
+                width: calc(70vw);
+            }
+        }
+
+        .details-header-text {
+            flex-grow: 1;
+
+
+            .card-ai-stats {
+                /* border: 10px solid #fff; */
+                background: #fff;
+                display: block;
+                margin: 1rem 0rem;
+
+                p {
+                    font-weight: 600;
+                    padding: 0.5rem 2rem;
+                    text-align: center;
+                }
+            }
+
+            .card-ai-disclosed {
+                /* background: #ff5050; */
+                border: 10px solid #ff5050;
+                color: #ff5050;
+            }
+
+            .card-ai-reported {
+                /* background: #e9d239; */
+                border: 10px solid #e9d239;
+                color: #e9d239;
+            }
+
+            .card-no-disclosures {
+                /* background: #fff; */
+                border: 10px solid #888;
+                color: #888;
+            }
+
+        }
+    }
+
+    .details-info {
+        table {
+            border-collapse: collapse;
+            tbody {
+                tr {
+                    vertical-align: top;
+
+                    td {
+                        padding: 0.5rem;
+                    }
+
+                    td:first-child {
+                        border-right: 1px solid #aaa;
+                        text-align: right;
+                        width: 150px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 740px) {
+    .details-wrapper {
+
+
+        .details-header {
+            flex-direction: row-reverse;
+
+            .details-header-image  {
+                flex-grow: 0;
+                img {
+                    max-width: 320px;
+                }
+            }
+            
+
+            .details-header-text {
+                .card-ai-stats {
+                    display: inline-block;
+                }
+            }
+        }
+    }
+}

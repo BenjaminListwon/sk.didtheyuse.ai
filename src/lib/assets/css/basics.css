@@ -1,7 +1,24 @@
 :root {
     --base-font-color: #222;
-    --base-page-background: #eee;
+    --base-link-color: dodgerblue;
+    --base-page-background-color: #eee;
+    --base-border-radius: 4px;
 
+
+    --header-font-color: snow;
+    --header-link-color: deepskyblue;
+    --header-background-color: #363640;
+
+    --footer-font-color: snow;
+    --footer-link-color: deepskyblue;
+    --footer-background-color: #363640;
+
+
+    --card-font-color: #444;
+    --card-background-color: #fff;
+    --card-border: 1px solid #aaa;
+    --card-border-radius: var(--base-border-radius);
+    --card-shadow: 0px 2px 8px rgba(0, 0, 0, 0.2);
 
 }
 
@@ -11,7 +28,7 @@
 }
 
 body {
-    background: var(--base-page-background);
+    background: var(--base-page-background-color);
     color: var(--base-font-color);
     font-family: 'IBM Plex Sans', sans-serif;
     font-size: 16px;
@@ -22,4 +39,8 @@ body {
 h1, h2, h3, h4, h5, h6 {
     line-height: 1.25em;
     padding: 0.25rem 0;
+}
+
+a {
+    color: var(--base-link-color);
 }

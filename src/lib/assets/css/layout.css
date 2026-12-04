@@ -25,14 +25,14 @@ div.site-wrapper {
 
 
 div.navigation-wrapper > nav {
-    background: #363640;
-    color: snow;
+    background: var(--header-background-color);;
+    color: var(--header-folt-color);
     display: flex;
     justify-content: space-between;
     width: 100%;
 
     a {
-        color: deepskyblue;
+        color: var(--header-link-color);
     }
 
     div {
@@ -93,15 +93,15 @@ div.content-wrapper > main {
 
 
 div.content-wrapper > footer {
-    background: #363640;
+    background: var(--footer-background-color);
     bottom: 0;
-    color: snow;
+    color: var(--footer-font-color);
     display: flex;
     flex-direction: column;
     justify-items: center;
     padding: 1rem;
 
     a {
-        color: deepskyblue;
+        color: var(--footer-link-color);
     }
 }
