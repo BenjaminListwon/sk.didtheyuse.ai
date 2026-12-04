@@ -1,4 +1,5 @@
 <script lang="ts">
+    export const prerender = true;
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();
