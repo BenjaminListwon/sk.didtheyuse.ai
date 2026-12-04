@@ -69,7 +69,7 @@
 
 <header>
 	<h1>{m.least_sunny_manatee_bask()}</h1>
-	<p>{m.loved_active_eel_peel()} <a href="#">More info</a></p>
+	<p>{m.loved_active_eel_peel()}</p>
 </header>
 
 

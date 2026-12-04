@@ -94,14 +94,39 @@ div.content-wrapper > main {
 
 div.content-wrapper > footer {
     background: var(--footer-background-color);
-    bottom: 0;
     color: var(--footer-font-color);
     display: flex;
-    flex-direction: column;
-    justify-items: center;
+    justify-content: center;
     padding: 1rem;
 
     a {
         color: var(--footer-link-color);
+    }
+
+    ul {
+        list-style: none;
+    }
+
+    & > div {
+        display: flex;
+        flex-direction: row;
+        justify-items: center;
+        width: 720px;
+        max-width: 720px;
+
+        div {
+            width: 25%;
+        }
+
+        div:last-child {
+            padding-top: 1rem;
+            width: 50%;
+
+            p {
+                font-size: 0.8rem;
+                line-height: 1.1rem;
+                padding: 0.5rem 0;
+            }
+        }
     }
 }

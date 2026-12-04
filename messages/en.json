@@ -14,5 +14,6 @@
 	"grand_just_elk_fulfill": "No Known Disclosures",
 	"watery_wise_tern_startle": "Video Games List",
 	"fit_main_panda_mop": "Back to Video Games",
-	"sound_home_marlin_ask": "This site was (hastily) made by \\{#link to=|/docs|\\}Foo\\{/link\\} in 2026."
+	"sound_home_marlin_ask": "This site was (hastily) made by {#link to=|https://ben.online|}Ben{/link} in 2026.",
+	"hello_world": "Hello, {name} from en!"
 }

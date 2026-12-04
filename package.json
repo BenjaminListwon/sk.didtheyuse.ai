@@ -21,10 +21,14 @@
 		"db:generate-down": "drizzle-down generate",
 		"db:status": "drizzle-down status",
 		"db:rollback": "drizzle-down rollback",
-		"db:repair": "drizzle-down repair"
+		"db:repair": "drizzle-down repair",
+		"machine-translate": "inlang machine translate --provider gt --project project.inlang",
+		"check:i18n": "inlang check --project ./project.inlang"
 	},
 	"devDependencies": {
+		"@inlang/cli": "^3.8.0",
 		"@inlang/paraglide-js": "^3.2.2",
+		"@inlang/paraglide-js-svelte": "^1.0.6",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-devtools-svelte": "^0.11.0",

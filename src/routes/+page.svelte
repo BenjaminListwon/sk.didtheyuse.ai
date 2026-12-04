@@ -42,9 +42,16 @@
             <p>After <a href="/games">Video Games</a> is fully up and running, I'll post a poll for what's next!</p>
         </div>
     </div>
+
+    <div class="current-stats-card">
+        <header>
+            <h2>Support</h2>
+        </header>
+
+        <div class="coming-soon">
+            <p>So far, I've managed to keep most of the site free, but if you find it helpful and want to help keep the lights on, you can <a href="https://ko-fi.com/benjaminlistwon">buy me a coffee</a>.</p>
+        </div>
+    </div>
 </div>
 
-
-
-    <p>I started this little project to help people identify the games that have disclosed AI usage, but your support and ideas have made me realize we can expand that vision to all creative spaces. Thanks for your support!</p>
 
