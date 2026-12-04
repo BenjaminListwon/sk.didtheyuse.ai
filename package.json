@@ -25,7 +25,7 @@
 		"machine-translate": "inlang machine translate --provider gt --project project.inlang",
 		"check:i18n": "inlang check --project ./project.inlang"
 	},
-	"devDependencies": {
+	"dependencies": {
 		"@inlang/cli": "^3.8.0",
 		"@inlang/paraglide-js": "^3.2.2",
 		"@inlang/paraglide-js-svelte": "^1.0.6",
