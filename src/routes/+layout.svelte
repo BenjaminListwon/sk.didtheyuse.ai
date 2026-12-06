@@ -10,7 +10,7 @@
 	import type { LayoutProps } from './$types';
 	import { ParaglideMessage } from "@inlang/paraglide-js-svelte";
     import { m } from '#lib/paraglide/messages.js';
-	import { dev } from '$app/environment';
+	import { dev, browser  } from '$app/environment';
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -18,7 +18,7 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 
-	{#if !dev}
+	{#if browser && !dev}
 	<!-- Matomo -->
 	<script>
 	var _paq = window._paq = window._paq || [];
