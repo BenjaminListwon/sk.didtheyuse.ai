@@ -1,10 +1,22 @@
-import { fail } from '@sveltejs/kit';
-import type { Actions } from './$types';
+import { fail, redirect } from '@sveltejs/kit';
+import type { Actions, PageServerLoad } from './$types';
 import { db } from '#lib/server/db/index.ts';
 import { game, game_disclosure } from '#lib/server/db/schema.ts';
+import { dev } from '$app/environment';
+
+export const load = (async ({params}) => {
+	if (!dev) {
+		redirect(307, '/games');
+	}
+}) satisfies PageServerLoad;
+
 
 export const actions = {
 	default: async ({ request }) => {
+		if (!dev) {
+			redirect(307, '/games');
+		}
+
 		const formData = await request.formData();
 
 		const title = formData.get('title');
@@ -17,7 +29,8 @@ export const actions = {
         const disclosure_text = formData.get('disclosure_text');
         const notes = formData.get('notes');
         
-		// Basic type & presence validation
+		// TODO: EXAMPLE OF SIMPLE VALIDATION
+
 		// if (typeof name !== 'string' || !name.trim() || typeof email !== 'string' || !email.trim()) {
 		// 	return fail(400, {
 		// 		error: 'Name and email are required.',
