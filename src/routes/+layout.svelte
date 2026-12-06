@@ -55,6 +55,9 @@
 					This site is not affiliated with Steam, Valve, Itch, or any other platform. Steam and the Steam logo are trademarks of Valve Corporation. All other trademarks are property of their respective owners.
 				</p>
 				<p>
+					<img src="/images/human-made-solid-white.png" 
+						alt="100% Human Made Content, No AI Used"
+						class="human-made-badge" />
 					<ParaglideMessage message={m.sound_home_marlin_ask} inputs={{}}>
 					{#snippet link({ children, options })}
 						<a href={options.to}>
@@ -62,6 +65,8 @@
 						</a>
 					{/snippet}
 					</ParaglideMessage>
+
+
 				</p>
 					
 				<!-- <div>

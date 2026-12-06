@@ -22,21 +22,37 @@
 	}
 
 	let sortBy = $state('date_checked');
-	let sortOrder = $state('ascending');
+	let sortOrder = $state('descending');
+	let search = $state('');
+	let filterAi = $state('all');
 
 	let derivedData = $derived.by(() => {
 
-		// const filtered = data.items.filter((item) => {
-		// 	const matchesSearch = item.name
-		// 		.toLowerCase()
-		// 		.includes(searchQuery.toLowerCase());
-		// 	const matchesCategory =
-		// 		selectedCategory === 'all' || item.category === selectedCategory;
+		let filtered;
 
-		// 	return matchesSearch && matchesCategory;
-		// });
+		if (search && search != '') {
+			filtered = data.games.filter((item) => {
+				const matchesSearch = item.game.title
+					.toLowerCase()
+					.includes(search.toLowerCase());
+				return matchesSearch;
+			});
+		} else {
+			filtered = structuredClone(data.games);
+		}
 
-		const filtered = structuredClone(data.games);
+
+		if (filterAi == 'no_ai') {
+			filtered = filtered.filter((item) => {
+				const matchesSearch = item.game_disclosure?.disclosed == false;
+				return matchesSearch;
+			});
+		} else if (filterAi == 'yes_ai') {
+			filtered = filtered.filter((item) => {
+				const matchesSearch = item.game_disclosure?.disclosed == true;
+				return matchesSearch;
+			});
+		}
 
 		return filtered.toSorted((a, b) => {
 			let comparison = 0;
@@ -50,20 +66,23 @@
 	});
 
 
-	const handleSort = (el: HTMLElement) => {
-		let siblings = el.parentElement?.children;
-		console.log(siblings);
-		if (siblings) {
-			for (let i=0; i<siblings.length; i++) {
-				siblings[i].classList.remove('toggle-selected');
-			};
+	const handleSortChange = (el: EventTarget | null) => {
+		try {
+			let siblings = el!.parentElement?.children;
+			if (siblings) {
+				for (let i=0; i<siblings.length; i++) {
+					siblings[i].classList.remove('toggle-selected');
+				};
+			}
+			el!.classList.add('toggle-selected');
+		} catch (error) {
+			console.log('Toggle failed');
 		}
-		el.classList.add('toggle-selected');
+		
 	};
 
-	const handleCardTap = (id: string) => {
-		goto(`/games/${id}`);
-	}
+
+
 
 </script>
 
@@ -87,10 +106,24 @@
 		<label for="sort_order">{m.least_nimble_jellyfish_pull()}</label>
 		<div class="toggle-container">
 			<button class="toggle-left toggle-selected" 
-				onclick={ () => { sortOrder='ascending'; handleSort(this); } }>{m.teal_super_worm_harbor()}</button>
+				onclickcapture={ (e) => { sortOrder='ascending'; handleSortChange(e.target); } }>{m.teal_super_worm_harbor()}</button>
 			<button class="toggle-right"
-				onclick={ () => { sortOrder='descending'; handleSort(this); } }>{m.mean_muddy_peacock_approve()}</button>
+				onclickcapture={ (e) => { sortOrder='descending'; handleSortChange(e.target); } }>{m.mean_muddy_peacock_approve()}</button>
 		</div>
+	</div>
+
+	<div>
+		<label for="filter_ai">{m.brave_chunky_frog_hunt()}</label>
+		<select id="filter_ai" name="filter_ai" bind:value={filterAi}>
+			<option value="all">{m.slimy_chunky_gadfly_pick()}</option>
+			<option value="no_ai">{m.top_north_hyena_compose()}</option>
+			<option value="yes_ai">{m.kind_bland_opossum_cheer()}</option>
+		</select>
+	</div>
+
+	<div>
+		<label for="search">{m.lucky_these_tapir_bend()}</label>
+		<input type="text" id="search" name="search" bind:value={search}>
 	</div>
 
 </form>

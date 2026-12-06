@@ -54,4 +54,10 @@
     </div>
 </div>
 
+<!-- <div>
+    <img src="/images/human-made-solid-white.png" 
+        alt="100% Human Made Content, No AI Used"
+        class="human-made-badge" />
+</div> -->
+
 
