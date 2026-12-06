@@ -11,8 +11,23 @@
 	import { ParaglideMessage } from "@inlang/paraglide-js-svelte";
     import { m } from '#lib/paraglide/messages.js';
 	import { dev, browser  } from '$app/environment';
+	import { afterNavigate } from '$app/navigation';
 
 	let { children }: LayoutProps = $props();
+
+
+
+	afterNavigate(() => {
+    	if (!browser || !window._paq) return;
+
+		setTimeout(() => {
+			window._paq.push(['setCustomUrl', window.location.href]);
+			window._paq.push(['setDocumentTitle', document.title]);
+			window._paq.push(['trackPageView']);
+		}, 0);
+	});
+
+
 </script>
 
 <svelte:head>
