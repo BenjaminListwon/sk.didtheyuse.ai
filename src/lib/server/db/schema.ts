@@ -14,7 +14,7 @@ import { v7 as uuidv7 } from 'uuid';
 export const gameUrlTypeEnum = pgEnum('url_type', ['steam', 'itch', 'other']);
 
 
-export const game = pgTable('game', {
+export const vg_info = pgTable('vg_info', {
 	id: uuid('id').primaryKey().$defaultFn(() => uuidv7()),
 	date_created: timestamp('date_created')
 		.$defaultFn(() => new Date()),
@@ -26,8 +26,8 @@ export const game = pgTable('game', {
 });
 
 
-export const game_disclosure = pgTable('game_disclosure', {
-	game_id: uuid('game_id').references(() => game.id),
+export const vg_disclosure = pgTable('vg_disclosure', {
+	game_id: uuid('game_id').references(() => vg_info.id),
 	date_checked: timestamp('date_checked')
 		.$defaultFn(() => new Date()),
 	url: text('url').notNull(),

@@ -1,18 +1,18 @@
 import type { PageServerLoad } from './$types';
 import { desc, eq } from 'drizzle-orm';
 import { db } from '#lib/server/db/index.ts';
-import { game, game_disclosure } from '#lib/server/db/schema.ts';
+import { vg_info, vg_disclosure } from '#lib/server/db/schema.ts';
 
 export const load = (async () => {
 	
-	const allGames = await db
+	const allVideoGames = await db
 		.select()
-		.from(game)
-		.leftJoin(game_disclosure, eq(game.id, game_disclosure.game_id))
-		.orderBy(desc(game_disclosure.date_checked));
+		.from(vg_info)
+		.leftJoin(vg_disclosure, eq(vg_info.id, vg_disclosure.game_id))
+		.orderBy(desc(vg_disclosure.date_checked));
 
 	return {
-		games: allGames
+		videoGames: allVideoGames
 	};
 }) satisfies PageServerLoad;
 

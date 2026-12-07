@@ -4,8 +4,8 @@
 
     let { data }: PageProps = $props();
 
-    const game = $derived(data.gameInfo.game);
-    const game_disclosure = $derived(data.gameInfo.game_disclosure);
+    const game = $derived(data.videoGame.vg_info);
+    const game_disclosure = $derived(data.videoGame.vg_disclosure);
 
 	const formatter = new Intl.DateTimeFormat('en-US', {
 		dateStyle: 'medium',
