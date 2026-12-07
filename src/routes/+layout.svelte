@@ -10,7 +10,7 @@
 	import type { LayoutProps } from './$types';
 	import { ParaglideMessage } from "@inlang/paraglide-js-svelte";
     import { m } from '#lib/paraglide/messages.js';
-	import { dev, browser  } from '$app/environment';
+	import { dev, browser  } from '$app/env';
 	import { afterNavigate } from '$app/navigation';
 
 	let { children }: LayoutProps = $props();
