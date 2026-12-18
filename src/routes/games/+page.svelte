@@ -32,7 +32,7 @@
 
 		if (search && search != '') {
 			filtered = data.videoGames.filter((item) => {
-				const matchesSearch = item.vg_info.title
+				const matchesSearch = item.vg_game.title
 					.toLowerCase()
 					.includes(search.toLowerCase());
 				return matchesSearch;
@@ -44,12 +44,12 @@
 
 		if (filterAi == 'no_ai') {
 			filtered = filtered.filter((item) => {
-				const matchesSearch = item.vg_disclosure?.disclosed == false;
+				const matchesSearch = item.vg_game?.has_disclosure == false;
 				return matchesSearch;
 			});
 		} else if (filterAi == 'yes_ai') {
 			filtered = filtered.filter((item) => {
-				const matchesSearch = item.vg_disclosure?.disclosed == true;
+				const matchesSearch = item.vg_game?.has_disclosure == true;
 				return matchesSearch;
 			});
 		}
@@ -57,10 +57,11 @@
 		return filtered.toSorted((a, b) => {
 			let comparison = 0;
 			if (sortBy === 'title') {
-				comparison = a.vg_info.title.localeCompare(b.vg_info.title);
-			} else if (sortBy === 'date_checked') {
-				comparison = a.vg_disclosure!.date_checked!.getTime() - b.vg_disclosure!.date_checked!.getTime();
+				comparison = a.vg_game.title.localeCompare(b.vg_game.title);
 			}
+			// } else if (sortBy === 'date_checked') {
+			// 	comparison = a.vg_disclosure!.date_checked!.getTime() - b.vg_disclosure!.date_checked!.getTime();
+			// }
 			return sortOrder === 'ascending' ? comparison : -comparison;
 		});
 	});
@@ -129,26 +130,26 @@
 </form>
 
 <div class="card-wrapper">
-{#each derivedData as game (game.vg_info.id)}
+{#each derivedData as game (game.vg_game.id)}
 	<div class="card card-video-game">
 
 		<div class="card-image" 
-			style="background-image: url({game.vg_info.key_image_url})"></div>
+			style="background-image: url({game.vg_game.image_url})"></div>
 
 		<div class="card-content">
-			<h2><a class="card-link" href="/games/{game.vg_info.id}" title={game.vg_info.title}>{game.vg_info.title}</a></h2>
-			<p>{m.few_fresh_trout_roam()} 
+			<h2><a class="card-link" href="/games/{game.vg_game.id}" title={game.vg_game.title}>{game.vg_game.title}</a></h2>
+			<!-- <p>{m.few_fresh_trout_roam()} 
 				<time datetime={game.vg_disclosure?.date_checked!.toISOString()}>
 					{formatDate(game.vg_disclosure?.date_checked!)}
 				</time>
-			</p>
+			</p> -->
 		</div>
 
-		{#if game.vg_disclosure?.disclosed == true}
+		{#if game.vg_game?.has_disclosure == true}
 		<div class="card-ai-stats card-ai-disclosed">
 			<p>{m.royal_such_bat_forgive()}</p>
 		</div>
-		{:else if game.vg_disclosure?.disclosed == undefined}
+		{:else if game.vg_game?.has_reporting == true}
 		<div class="card-ai-stats card-ai-reported">
 			<p>{m.dry_smart_puma_catch()}</p>
 		</div>
